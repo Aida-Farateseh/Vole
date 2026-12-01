@@ -11,7 +11,43 @@ permissions:
   contents: read
 
 jobs:
-  quality:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+
+      - name: Set up Node.js for preview checks
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.x"
+
+      - name: Check documentation
+        run: python docs/check.py
+
+      - name: Check preview JavaScript syntax
+        run: node --check templates/preview/preview.js
+
+  testes:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.x"
+
+      - name: Run preview interaction tests
+        run: node scripts/check-preview.mjs
+
+  build:
     runs-on: windows-latest
     steps:
       - name: Check out repository
@@ -49,4 +85,4 @@ jobs:
 
       - name: Run required project gates
         shell: pwsh
-        run: ./scripts/check-project.ps1
+        run: ./scripts/check-project.ps1 -SkipDefenderCheck

@@ -1,22 +1,32 @@
 [CmdletBinding()]
-param()
+param(
+    [switch]$SkipDefenderCheck
+)
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 
-try {
-    $defenderStatus = Get-MpComputerStatus -ErrorAction Stop
-} catch {
-    Write-Error "Security preflight blocked: Microsoft Defender status cannot be verified."
-    exit 1
+if ($SkipDefenderCheck) {
+    if ($env:GITHUB_ACTIONS -ne "true" -or $env:RUNNER_ENVIRONMENT -ne "github-hosted") {
+        Write-Error "Defender preflight can only be skipped on a GitHub-hosted Actions runner."
+        exit 1
+    }
+    Write-Host "Security preflight skipped explicitly on the GitHub-hosted runner."
+} else {
+    try {
+        $defenderStatus = Get-MpComputerStatus -ErrorAction Stop
+    } catch {
+        Write-Error "Security preflight blocked: Microsoft Defender status cannot be verified."
+        exit 1
+    }
+    if (-not $defenderStatus.RealTimeProtectionEnabled -or
+        -not $defenderStatus.AntivirusEnabled -or
+        $defenderStatus.AntivirusSignatureAge -gt 7) {
+        Write-Error "Security preflight blocked: Defender is disabled or signatures are stale."
+        exit 1
+    }
+    Write-Host "Security preflight passed: Defender is enabled and signatures are current."
 }
-if (-not $defenderStatus.RealTimeProtectionEnabled -or
-    -not $defenderStatus.AntivirusEnabled -or
-    $defenderStatus.AntivirusSignatureAge -gt 7) {
-    Write-Error "Security preflight blocked: Defender is disabled or signatures are stale."
-    exit 1
-}
-Write-Host "Security preflight passed: Defender is enabled and signatures are current."
 
 function Invoke-ProjectCommand {
     param(

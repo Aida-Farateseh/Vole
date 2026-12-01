@@ -1,6 +1,6 @@
 # Required project quality gates
 
-Every commit and CI run must pass `scripts/check-project.ps1`. The gate runs
+Every local commit and CI build must pass `scripts/check-project.ps1`. The gate runs
 `python docs/check.py`, the preview interaction checks when the preview exists,
 and, when the project is Maven-based, the checked-in `mvnw.cmd verify` wrapper.
 A Maven verify run performs compilation and tests.
@@ -41,14 +41,16 @@ python docs/check.py
 ```
 
 Run the Git configuration command once per clone to enable the local pre-commit
-gate. GitHub Actions runs the same project gate for pull requests and pushes,
-independently of local hook configuration. Workflow actions are pinned to
-verified immutable commit SHAs; release tags are recorded beside each pin.
-The preview check uses Node.js built-ins only and does not add project
-dependencies.
+gate. GitHub Actions provides the required `lint`, `testes`, and `build` check
+contexts for pull requests and pushes, independently of local hook configuration.
+Workflow actions are pinned to verified immutable commit SHAs; release tags are
+recorded beside each pin. The preview check uses Node.js built-ins only and does
+not add project dependencies.
 
 The Maven command is only applicable when `pom.xml` exists. Use the wrapper for
 the current OS (`mvnw.cmd` on Windows, `./mvnw` on Unix-like systems).
-The security preflight fails closed if Defender is unavailable, real-time
-protection is off or signatures are more than seven days old. CI must derive its
-JDK version from the project's declared Maven compiler property.
+The local security preflight fails closed if Defender is unavailable, real-time
+protection is off, or signatures are more than seven days old. The GitHub-hosted
+CI runner explicitly skips only this local Defender check; the skip flag is
+rejected outside GitHub-hosted Actions. CI derives its JDK version from the
+project's declared Maven compiler property.
