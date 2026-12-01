@@ -11,8 +11,9 @@ if ($LASTEXITCODE -ne 0) {
 $blockedPathPattern = '(?i)(^|/)(\.git|\.idea|\.vscode|__pycache__|node_modules|\.env(?:\..*)?|secrets?|credentials?|private[-_]?keys?)(/|$)|(^|/)[^/]*\.(pem|key|pfx|p12|jks|keystore|pyc|log|bak|tmp)$|(^|/)\.DS_Store$'
 $textExtensions = @(
     '.md', '.txt', '.json', '.jsonc', '.yaml', '.yml', '.xml', '.properties',
-    '.ps1', '.psm1', '.js', '.jsx', '.ts', '.tsx', '.py', '.java', '.html',
-    '.css', '.scss', '.sh', '.toml', '.ini', '.cfg', '.sql', '.gitignore'
+    '.ps1', '.psm1', '.js', '.mjs', '.jsx', '.ts', '.tsx', '.py', '.java', '.html',
+    '.css', '.scss', '.sh', '.toml', '.ini', '.cfg', '.sql', '.bat', '.cmd',
+    '.gradle', '.kts', '.gitignore'
 )
 $secretPatterns = @(
     '(?i)(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\s*[:=]\s*["'']?[A-Za-z0-9._~+/-]{12,}',
@@ -55,4 +56,16 @@ if ($failures.Count -gt 0) {
     exit 1
 }
 
-Write-Host "Pre-commit checks passed for $($stagedPaths.Count) staged file(s)." -ForegroundColor Green
+Write-Host "Security checks passed for $($stagedPaths.Count) staged file(s)." -ForegroundColor Green
+
+$projectCheck = Join-Path $repoRoot "scripts\check-project.ps1"
+if (-not (Test-Path -LiteralPath $projectCheck -PathType Leaf)) {
+    Write-Error "Commit blocked: scripts/check-project.ps1 is required."
+    exit 1
+}
+
+& $projectCheck
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Commit blocked: project quality checks failed."
+    exit $LASTEXITCODE
+}

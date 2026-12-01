@@ -1,0 +1,52 @@
+name: Project quality gates
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "topic/**"
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+
+      - name: Set up Node.js for preview checks
+        if: hashFiles('templates/preview/preview.js') != ''
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.x"
+
+      - name: Read Java version from Maven project
+        if: hashFiles('pom.xml') != ''
+        id: java-version
+        shell: pwsh
+        run: |
+          [xml]$pom = Get-Content pom.xml -Raw
+          $version = $pom.project.properties.'maven.compiler.release'
+          if (-not $version) { $version = $pom.project.properties.'maven.compiler.source' }
+          if (-not $version) { $version = $pom.project.properties.'java.version' }
+          if (-not $version) { throw 'Declare maven.compiler.release, maven.compiler.source, or java.version in pom.xml.' }
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Set up project JDK
+        if: hashFiles('pom.xml') != ''
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ steps.java-version.outputs.value }}
+
+      - name: Run required project gates
+        shell: pwsh
+        run: ./scripts/check-project.ps1
