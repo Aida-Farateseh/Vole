@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vole device preview</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <main class="preview-app">
+    <aside class="preview-toolbar" aria-label="Förhandsvisningsverktyg">
+      <h1>Preview</h1>
+
+      <fieldset class="device-picker">
+        <legend>Device</legend>
+        <button type="button" class="device-button is-active" data-device="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" class="device-button" data-device="tablet" aria-pressed="false">Tablet</button>
+        <button type="button" class="device-button" data-device="mobile" aria-pressed="false">Mobile</button>
+      </fieldset>
+
+      <label for="orientation">Orientation</label>
+      <select id="orientation">
+        <option value="portrait">Portrait</option>
+        <option value="landscape">Landscape</option>
+      </select>
+
+      <fieldset>
+        <legend>Color</legend>
+        <button type="button" class="color-swatch" data-theme="light" aria-label="Light">Light</button>
+        <button type="button" class="color-swatch" data-theme="dark" aria-label="Dark">Dark</button>
+        <button type="button" class="color-swatch" data-theme="contrast" aria-label="High contrast">Contrast</button>
+      </fieldset>
+
+      <label for="background">Background</label>
+      <input id="background" type="color" value="#dfe3ea">
+
+      <label for="zoom">Zoom</label>
+      <input id="zoom" type="range" min="50" max="100" value="100">
+      <output id="zoom-output" for="zoom">100%</output>
+    </aside>
+
+    <section class="preview-stage" id="preview-stage" aria-label="Device preview">
+      <div class="device-frame" id="device-frame">
+        <div class="device-screen">
+          <slot id="preview-content">
+            <article>
+              <h2>Project preview</h2>
+              <p>Replace this content with the new project's page.</p>
+            </article>
+          </slot>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="preview.js"></script>
+</body>
+</html>
