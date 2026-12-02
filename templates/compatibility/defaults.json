@@ -1,0 +1,118 @@
+{
+  "defaults": [
+    {
+      "name": "missing-tool",
+      "resource": "Install Python 3 and Git, then rerun scripts/compatibility-check.py."
+    },
+    {
+      "name": "git-clone",
+      "resource": "Keep .githooks enabled with: git config core.hooksPath .githooks"
+    },
+    {
+      "name": "archive-clone",
+      "resource": "Clone from Git or restore the .git and .githooks directories."
+    },
+    {
+      "name": "desktop",
+      "resource": "Use scripts/check-project.ps1 for Windows or the Maven and preview commands documented in docs/project-workflow.md."
+    },
+    {
+      "name": "mobile",
+      "resource": "Use templates/preview/ as the default responsive preview fallback."
+    }
+  ],
+  "dimensions": {
+    "reported_source": [
+      {
+        "tag": "git",
+        "definition": "A repository cloned through Git or a supported Git host."
+      },
+      {
+        "tag": "archive",
+        "definition": "A source archive without guaranteed Git metadata or hooks."
+      },
+      {
+        "tag": "unknown",
+        "definition": "A source type the compatibility checker does not recognize."
+      }
+    ],
+    "device_system": [
+      {"tag": "windows", "definition": "Windows device or host system."},
+      {"tag": "macos", "definition": "macOS device or host system."},
+      {"tag": "linux", "definition": "Linux device or host system."},
+      {"tag": "android", "definition": "Android device system."},
+      {"tag": "ios", "definition": "iOS device system."},
+      {"tag": "mobile", "definition": "Generic mobile system when its OS is not identified."},
+      {"tag": "unknown", "definition": "A device system the checker does not recognize."}
+    ],
+    "environment": [
+      {"tag": "local", "definition": "A developer workstation environment."},
+      {"tag": "ci", "definition": "A continuous-integration environment."},
+      {"tag": "unknown", "definition": "An execution environment the checker does not recognize."}
+    ]
+  },
+  "cases": [
+    {
+      "source": "git",
+      "device": "Windows",
+      "environment": "local",
+      "tag": "git-hooks-disabled",
+      "cause": "Git hooks are not enabled for this fresh clone.",
+      "resolution": "Run git config core.hooksPath .githooks.",
+      "resource": ".githooks/pre-commit"
+    },
+    {
+      "source": "GitHub",
+      "device": "Linux",
+      "environment": "GitHub Actions",
+      "tag": "ci-local-gates-differ",
+      "cause": "The CI workflow runs checks that may not have been run locally.",
+      "resolution": "Run scripts/check-project.ps1 before pushing.",
+      "resource": ".github/workflows/project-quality.yml"
+    },
+    {
+      "source": "archive",
+      "device": "macOS",
+      "environment": "developer",
+      "tag": "archive-missing-git-metadata",
+      "cause": "An archive does not include Git metadata or configured hooks.",
+      "resolution": "Clone the repository with Git, then enable its hooks.",
+      "resource": "templates/compatibility/defaults.json"
+    },
+    {
+      "source": "unknown",
+      "device": "unknown",
+      "environment": "unknown",
+      "tag": "unknown-source",
+      "cause": "The reported source is not one of the supported source tags.",
+      "resolution": "Use a Git clone or supported source archive and report its source tag.",
+      "resource": "Run scripts/compatibility-check.py"
+    },
+    {
+      "source": "git",
+      "device": "Android",
+      "environment": "unknown",
+      "tag": "mobile-runtime-unsupported",
+      "cause": "This project does not configure a native mobile runtime.",
+      "resolution": "Use the responsive preview template as the mobile fallback.",
+      "resource": "templates/preview/"
+    }
+  ],
+  "diagnostics": [
+    {
+      "tag": "jdk-root-missing",
+      "cause": "JAVA_HOME points to a missing JDK root ({java_home}).",
+      "resolution": "Install the JDK version declared in pom.xml and set JAVA_HOME to its installation root. On Windows, point it to the JDK folder, not its bin folder. In IntelliJ, select that JDK under File > Project Structure > SDKs and set it as Project SDK."
+    },
+    {
+      "tag": "jdk-root-incomplete",
+      "cause": "JAVA_HOME ({java_home}) does not contain both java and javac under bin; it may point to a JRE instead of a JDK.",
+      "resolution": "Install the JDK version declared in pom.xml and set JAVA_HOME to its installation root. On Windows, point it to the JDK folder, not its bin folder. In IntelliJ, select that JDK under File > Project Structure > SDKs and set it as Project SDK."
+    },
+    {
+      "tag": "jdk-not-on-path",
+      "cause": "JAVA_HOME is not set and a complete JDK (java and javac) is not available on PATH.",
+      "resolution": "Install the JDK version declared in pom.xml, set JAVA_HOME to its installation root, and add its bin directory to PATH. In IntelliJ, select that JDK under File > Project Structure > SDKs and set it as Project SDK."
+    }
+  ]
+}

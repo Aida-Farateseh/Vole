@@ -56,6 +56,14 @@ if (-not $python) {
 if (-not (Invoke-ProjectCommand -Name "Documentation" -Executable $python.Source -Arguments @("docs/check.py"))) {
     exit 1
 }
+if (-not (Invoke-ProjectCommand -Name "Compatibility tests" -Executable $python.Source -Arguments @("-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"))) {
+    exit 1
+}
+if (Test-Path -LiteralPath (Join-Path $root "pom.xml") -PathType Leaf) {
+    if (-not (Invoke-ProjectCommand -Name "Java setup compatibility" -Executable $python.Source -Arguments @("scripts/compatibility-check.py"))) {
+        exit 1
+    }
+}
 
 $previewScript = Join-Path $root "templates\preview\preview.js"
 if (Test-Path -LiteralPath $previewScript -PathType Leaf) {

@@ -31,11 +31,31 @@ third-party packages. Add project-specific documentation assertions there when
 needed. Missing required tooling is a failure; unrelated checks are reported as
 not applicable rather than as successful.
 
+## Clone compatibility checks
+
+`python scripts/compatibility-check.py --write-report` writes five default
+compatibility cases to `occured.md`, including a difference tag, cause, and
+resolution for each. The report keeps repository source (`git`,
+`archive`, or `unknown`), device system (`windows`, `macos`, `linux`, `android`,
+`ios`, or `unknown`), and environment (`local`, `ci`, or `unknown`) as separate
+tags so differences are not collapsed into a generic desktop/mobile label.
+Compatibility cases and default resources are covered by
+`python -m unittest discover -s tests -p "test_*.py"`.
+To use VS Code Test Explorer, install the Python extension, select a Python
+interpreter, then run **Python: Discover Tests** from the Command Palette.
+For Maven projects, `scripts/check-project.ps1` also checks the JDK root before
+building; an invalid `JAVA_HOME`, a JRE without `javac`, or a missing JDK on
+`PATH` reports the cause and the Windows/IntelliJ setup steps to resolve it.
+The source, device-system, environment tags, default cases, and JDK diagnostics
+are defined in `templates/compatibility/defaults.json` and checked by the tests.
+
 ## Local commands
 
 ```powershell
 git config core.hooksPath .githooks
 python docs/check.py
+python scripts/compatibility-check.py --write-report
+python -m unittest discover -s tests -p "test_*.py"
 .\mvnw.cmd verify
 .\scripts\check-project.ps1
 ```

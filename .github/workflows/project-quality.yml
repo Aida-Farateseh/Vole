@@ -33,6 +33,9 @@ jobs:
       - name: Check preview JavaScript syntax
         run: node --check templates/preview/preview.js
 
+      - name: Run compatibility tests
+        run: python -m unittest discover -s tests -p "test_*.py"
+
   testes:
     runs-on: windows-latest
     steps:
