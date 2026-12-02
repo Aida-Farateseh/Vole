@@ -1,0 +1,39 @@
+# IDE and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+*credentials*.json
+*secrets*.json
+
+# Build output and caches
+node_modules/
+dist/
+build/
+target/
+out/
+coverage/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs, backups and temporary files
+*.log
+*.bak
+*.tmp
+*.swp
+*~

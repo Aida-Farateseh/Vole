@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vole device preview</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <main class="preview-app">
+    <header class="preview-topbar">
+      <a class="brand" href="#" aria-label="Vole Preview home">
+        <span class="brand-mark">V</span>
+        <span>Vole</span>
+        <span class="brand-divider">/</span>
+        <span class="brand-muted">Preview</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="draft-status"><span></span>Local preview</span>
+        <button type="button" id="settings-toggle" class="fullscreen-button" aria-expanded="true">Settings</button>
+        <button type="button" id="fullscreen-button" class="fullscreen-button">Open preview</button>
+      </div>
+    </header>
+
+    <div class="preview-workspace">
+      <section class="preview-stage" id="preview-stage" aria-label="Device preview">
+        <div class="device-frame" id="device-frame" data-device="iphone-16-pro" data-category="mobile" data-orientation="portrait" data-frame-color="night-sky">
+          <div class="device-screen">
+            <div class="device-camera" id="device-camera" aria-hidden="true"></div>
+            <div id="preview-content" class="preview-content">
+              <h2>Project preview</h2>
+              <p>Your responsive draft appears here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="preview-settings" aria-label="Preview settings">
+        <header class="settings-header">
+          <h1>Preview settings</h1>
+          <button type="button" id="close-settings" class="icon-button" aria-label="Close preview settings" title="Close">×</button>
+        </header>
+
+        <div class="device-families" role="group" aria-label="Device category">
+          <button type="button" class="family-button" data-family="large" aria-label="Desktop and tablet" aria-pressed="false" title="Desktop and tablet">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="3" width="15" height="11" rx="1.5"></rect><path d="M7 17h6M10 14v3"></path></svg>
+          </button>
+          <button type="button" class="family-button is-active" data-family="mobile" aria-label="Mobile" aria-pressed="true" title="Mobile">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="6" y="2" width="8" height="16" rx="2"></rect><path d="M9 15h2"></path></svg>
+          </button>
+        </div>
+
+        <div class="settings-list">
+          <section class="setting-row device-setting">
+            <label for="device-picker">Device</label>
+            <div class="device-picker">
+              <button type="button" id="device-picker" class="device-picker-button" aria-haspopup="menu" aria-expanded="false">
+                <span>
+                  <strong id="device-name">iPhone 16 Pro</strong>
+                  <small id="device-dimensions">402 × 681 px</small>
+                </span>
+                <span class="chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="device-menu" class="device-menu" role="menu" aria-label="Choose a device" hidden></div>
+            </div>
+          </section>
+
+          <section class="setting-row">
+            <label for="device-color">Color</label>
+            <select id="device-color" class="setting-select">
+              <option value="night-sky">Night Sky</option>
+              <option value="star-white">Star White</option>
+            </select>
+          </section>
+
+          <section class="setting-row">
+            <span class="setting-label">Orientation</span>
+            <div class="segmented-control" role="group" aria-label="Orientation">
+              <button type="button" class="orientation-button" data-orientation="portrait" aria-pressed="true" title="Portrait">▯</button>
+              <button type="button" class="orientation-button" data-orientation="landscape" aria-pressed="false" title="Landscape">▭</button>
+            </div>
+          </section>
+
+          <section class="setting-row">
+            <label for="background-hex">Background</label>
+            <div class="background-control">
+              <input id="background" type="color" value="#383838" aria-label="Choose preview background">
+              <input id="background-hex" type="text" value="#383838" maxlength="7" spellcheck="false" aria-label="Background hex color" aria-describedby="background-help">
+            </div>
+            <small id="background-help" class="field-error" hidden>Enter a hex color such as #383838.</small>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="preview.js"></script>
+</body>
+</html>
