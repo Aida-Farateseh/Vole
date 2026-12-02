@@ -1,2 +1,4 @@
 # Vole
-The agent tools will create and update any required as task with LLM 
+
+Vole is a reusable assistant skills and workflow project. Start with the
+[Vole Workflow Guide](VOLE.md).
