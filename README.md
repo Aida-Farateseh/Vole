@@ -18,6 +18,9 @@ scripts, and a standalone device-preview template.
 - **API service scenario:** See [API service guidance for Vole](docs/api-service-scenario.md)
   for the assistant workflow covering API resources and Windows service setup
   from VS Code.
+- **Mailing workflow:** See [the mailing and AI-assisted email blueprint](docs/mailing-workflow.md)
+  for a proposed event contract, provider boundary, and lifecycle from seed
+  data through production operations.
 
 ## Getting started
 
