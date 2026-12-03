@@ -80,6 +80,28 @@ When a project rule differs from a default here, follow the project and do not a
 - One task per session. Suggest `/clear` before an unrelated task, and `/compact` when the next task is related and the context is large.
 - Put rarely needed, task-specific instructions in skills rather than here.
 
+## 10. Backups and restore
+
+- Read the project's runbook and identify the actual data store before choosing
+  backup commands. Use its supported, consistency-aware backup tool; do not
+  assume a file archive is a valid database backup.
+- Write backups to a protected location outside source control and build
+  contexts. Treat production backups as sensitive data: encrypt them, restrict
+  access, and never copy real data into tests or examples.
+- Do not report a backup as complete until the command succeeds and the output
+  exists and is non-empty. Prefer a temporary output name and finalize it only
+  after a successful backup.
+- Verify backups by restoring to a new, isolated target and checking data
+  integrity and application readiness. A row-count comparison is a useful
+  check, not proof that all data is identical.
+- A restore can overwrite or delete data. Before running one, state the exact
+  command and its effect and wait for explicit user confirmation. Never
+  overwrite live data as a test. Refuse to drop a pre-existing validation
+  database; clean up only a temporary database created by the current check.
+- Follow project-approved retention, off-site storage, encryption, and
+  scheduling policies. If those decisions are missing, ask rather than
+  inventing them.
+
 <!--
 Template for a project's own CLAUDE.md. Copy it to the project root and fill in.
 

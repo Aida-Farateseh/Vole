@@ -1,0 +1,25 @@
+# Illustrative keys only. The application must explicitly support its config
+# format and setting names before this file has any effect.
+api:
+  bindAddress: 127.0.0.1
+  port: 8080 # Example local-development value; confirm availability first.
+  requestTimeoutSeconds: "<set-from-requirements>"
+  maxRequestBytes: "<set-from-requirements>"
+
+runtime:
+  memoryLimit: "<set-from-host-budget>"
+  maxConcurrentRequests: "<set-from-capacity-target>"
+
+storage:
+  dataDirectory: "<approved-data-path>"
+
+logging:
+  directory: "<approved-log-path>"
+  retentionPolicy: "<set-from-operations-policy>"
+
+backup:
+  destination: "<approved-protected-destination>"
+  retentionPolicy: "<set-from-recovery-objectives-and-policy>"
+
+# Do not put passwords, tokens, private keys, or production secrets here.
+# Retrieve secrets through the approved secret-management mechanism.
