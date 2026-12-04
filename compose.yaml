@@ -1,0 +1,12 @@
+name: vole
+
+services:
+  # One-shot build check. Compose services can share container ports; publish a
+  # host port only when a service needs access from outside the Compose network.
+  verify:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vole-verify:local
+    init: true
+    restart: "no"

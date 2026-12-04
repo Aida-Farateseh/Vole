@@ -1,0 +1,23 @@
+# Keep repository history and local editor state out of the build context.
+.git
+.idea
+.vscode
+# Omit generated outputs and dependency caches.
+target
+build
+dist
+coverage
+node_modules
+__pycache__
+# Never send local secrets or private keys to the Docker builder.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+*credentials*.json
+*secrets*.json

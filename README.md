@@ -15,6 +15,8 @@ scripts, and a standalone device-preview template.
   device preview. See its [README](templates/preview/README.md).
 - **Workflow guidance:** See [project quality gates](docs/project-workflow.md)
   for required checks, local setup, and runtime-check expectations.
+- **Docker guidance:** See [Docker and Compose](docs/docker.md) for the
+  containerized Maven verification workflow and cache troubleshooting.
 - **API service scenario:** See [API service guidance for Vole](docs/api-service-scenario.md)
   for the assistant workflow covering API resources and Windows service setup
   from VS Code.
